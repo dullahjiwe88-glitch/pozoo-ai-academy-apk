@@ -40,6 +40,19 @@ jobs:
           fi
           PROJECT_DIR=$(dirname "$GRADLEW")
           cd "$PROJECT_DIR"
+
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -dname "CN=Android Debug,O=Android,C=US" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000
+          fi
+
           chmod +x gradlew
           ./gradlew assembleDebug
 
