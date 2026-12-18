@@ -33,7 +33,7 @@ jobs:
 
       - name: Build APK
         run: |
-          GRADLEW=$(find source -type f -name gradlew | head -n 1)
+          GRADLEW=$(find . -type f -name gradlew | head -n 1)
           if [ -z "$GRADLEW" ]; then
             echo "Gradle wrapper not found"
             exit 1
